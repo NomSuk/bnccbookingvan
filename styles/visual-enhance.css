@@ -1,0 +1,47 @@
+/* ... Previous styles ... */
+
+/* --- ENHANCED LOGO --- */
+.auth-logo-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, #ffc3a0 100%);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+    box-shadow: 0 10px 25px rgba(255, 154, 158, 0.4);
+}
+
+/* --- ENHANCED MAP BUTTON --- */
+.btn-map-select {
+    width: 100%;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    color: #4a6fa5;
+    border: none;
+    padding: 15px;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--trans-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 2px solid transparent;
+}
+
+.btn-map-select:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(161, 196, 253, 0.4);
+    background: linear-gradient(135deg, #89b3f7 0%, #b0e0f8 100%);
+    color: white;
+}
+
+.btn-map-select i {
+    font-size: 1.2rem;
+}

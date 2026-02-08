@@ -1,0 +1,129 @@
+/* ... Previous styles ... */
+/* Append these to the end of style.css */
+
+/* --- ADMIN DASHBOARD --- */
+.admin-request-list h3 {
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.pending-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.request-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+    transition: var(--trans-fast);
+    border-left: 5px solid var(--warning-color);
+    /* Default pending border */
+}
+
+.request-card:hover {
+    transform: translateY(-3px);
+}
+
+.req-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.req-header h4 {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+}
+
+.req-detail {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    display: flex;
+    gap: 10px;
+}
+
+.req-detail i {
+    width: 20px;
+    color: var(--accent-color);
+}
+
+.req-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-approve {
+    background: var(--success-color);
+    color: #2d5a27;
+    flex: 1;
+    border: none;
+    padding: 10px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--trans-fast);
+}
+
+.btn-approve:hover {
+    background: #a8d5a3;
+    transform: translateY(-2px);
+}
+
+.btn-reject {
+    background: var(--danger-color);
+    color: #8a3c3c;
+    flex: 1;
+    border: none;
+    padding: 10px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--trans-fast);
+}
+
+.btn-reject:hover {
+    background: #ffc2a6;
+    transform: translateY(-2px);
+}
+
+/* Status Badges */
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-pending {
+    background: var(--warning-color);
+    color: #8a6d3b;
+}
+
+.badge-approved {
+    background: var(--success-color);
+    color: #3c763d;
+}
+
+.badge-rejected {
+    background: var(--danger-color);
+    color: #a94442;
+}
+
+.history-list .request-card {
+    border-left-width: 5px;
+}
+
+.history-list .request-card.status-approved {
+    border-left-color: var(--success-color);
+}
+
+.history-list .request-card.status-rejected {
+    border-left-color: var(--danger-color);
+}

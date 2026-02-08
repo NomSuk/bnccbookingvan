@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจองรถตู้ วิทยาลัยพณิชยการบางนา</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION CONTAINER -->
+    <div id="auth-container" class="auth-wrapper">
+        <div class="auth-box">
+            <div class="auth-header">
+                <div class="auth-logo-icon">
+                    <i class="fas fa-shuttle-van"></i>
+                </div>
+                <h2>ยินดีต้อนรับ</h2>
+                <p>ระบบจองรถตู้ วิทยาลัยพณิชยการบางนา</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label>ชื่อผู้ใช้งาน</label>
+                    <input type="text" id="login-username" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <label>รหัสผ่าน</label>
+                    <div class="password-wrapper" style="position: relative;">
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <i class="fas fa-eye" id="toggle-password"
+                            style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #aaa;"></i>
+                    </div>
+                </div>
+                <!-- Admin Hint Removed -->
+
+                <div style="text-align: center;">
+                    <button type="submit" class="btn-primary" style="padding: 12px 40px;">เข้าสู่ระบบ</button>
+                </div>
+                <p class="auth-switch">ยังไม่มีบัญชี? <a href="#" id="to-register">สมัครสมาชิก</a></p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label>ชื่อ-นามสกุล (สำหรับเอกสาร)</label>
+                    <input type="text" id="reg-fullname" placeholder="นายสมชาย ใจดี" required>
+                </div>
+                <div class="form-group">
+                    <label>ตำแหน่ง</label>
+                    <select id="reg-position" required>
+                        <option value="" disabled selected>เลือกตำแหน่ง</option>
+                        <option value="ครูผู้ช่วยสอน">ครูผู้ช่วยสอน</option>
+                        <option value="ครูแผนก">ครูแผนก</option>
+                        <option value="เจ้าหน้าที่">เจ้าหน้าที่</option>
+                        <option value="ผู้บริหาร">ผู้บริหาร</option>
+                        <option value="อื่นๆ">อื่นๆ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ตั้งชื่อผู้ใช้งาน</label>
+                    <input type="text" id="reg-username" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <label>ตั้งรหัสผ่าน</label>
+                    <input type="password" id="reg-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-primary">สมัครสมาชิก</button>
+                <p class="auth-switch">มีบัญชีแล้ว? <a href="#" id="to-login">เข้าสู่ระบบ</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN APP DASHBOARD (Hidden until logged in) -->
+    <div id="app-container" class="app-layout hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-shuttle-van"></i>
+                </div>
+                <div class="sidebar-title">
+                    <h3>ระบบจองรถตู้</h3>
+                    <p>พณิชยการบางนา</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="dashboard">
+                    <i class="fas fa-home"></i> <span>หน้าแรก (Dashboard)</span>
+                </button>
+                <button class="nav-item" data-view="booking">
+                    <i class="fas fa-file-signature"></i> <span>จองรถ</span>
+                </button>
+                <button class="nav-item" data-view="management">
+                    <i class="fas fa-tasks"></i> <span>จัดการข้อมูล</span>
+                </button>
+                <!-- Admin Nav Item (Hidden by default) -->
+                <button class="nav-item hidden" id="nav-admin" data-view="admin-dashboard">
+                    <i class="fas fa-user-shield"></i> <span>ผู้ดูแลระบบ</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span id="display-name">Loading...</span>
+                        <small id="display-role">ผู้ใช้งาน</small>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn-icon" title="ออกจากระบบ">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+                <button id="theme-toggle" class="btn-icon" title="เปลี่ยนธีม">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+
+            <!-- VIEW: DASHBOARD -->
+            <section id="view-dashboard" class="view-section active">
+                <header class="section-header">
+                    <h2>แดชบอร์ด</h2>
+                    <p>ภาพรวมสถานะรถตู้และการจอง</p>
+                    <button class="btn-primary small-btn" id="quick-book-btn">+ จองรถตู้</button>
+                </header>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <div class="stat-icon"><i class="fas fa-shuttle-van"></i></div>
+                        <div class="stat-info">
+                            <h3 id="stat-total-vans">0</h3>
+                            <p>รถตู้ทั้งหมด</p>
+                        </div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <h3 id="stat-available-vans">0</h3>
+                            <p>รถว่าง</p>
+                        </div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="stat-info">
+                            <h3 id="stat-total-bookings">0</h3>
+                            <p>การจองทั้งหมด</p>
+                        </div>
+                    </div>
+                    <div class="stat-card orange">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <h3 id="stat-pending">0</h3>
+                            <p>รอดำเนินการ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Van Status Grid -->
+                <div class="status-section">
+                    <div class="section-title-row">
+                        <h3>สถานะรถตู้</h3>
+                        <a href="#" class="view-all-link">ดูทั้งหมด &rarr;</a>
+                    </div>
+                    <div id="van-status-grid" class="van-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: BOOKING (Existing Form Repurposed) -->
+            <section id="view-booking" class="view-section">
+                <header class="section-header">
+                    <h2>จองรถตู้</h2>
+                    <p>กรอกแบบฟอร์มขออนุญาตใช้รถยนต์</p>
+                </header>
+                <div class="content-card">
+                    <form id="booking-form">
+                        <div class="form-section-title">
+                            <i class="fas fa-user-tag"></i> ข้อมูลผู้จอง
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>ชื่อ-นามสกุล (สำหรับเอกสาร)</label>
+                                <input type="text" id="booker-name" required placeholder="ระบุชื่อ-นามสกุล">
+                            </div>
+                            <div class="form-group">
+                                <label>ตำแหน่ง</label>
+                                <select id="booker-position" required>
+                                    <option value="" disabled selected>เลือกตำแหน่ง</option>
+                                    <option value="ครูผู้ช่วยสอน">ครูผู้ช่วยสอน</option>
+                                    <option value="ครูแผนก">ครูแผนก</option>
+                                    <option value="เจ้าหน้าที่">เจ้าหน้าที่</option>
+                                    <option value="ผู้บริหาร">ผู้บริหาร</option>
+                                    <option value="อื่นๆ">อื่นๆ</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">
+                            <i class="fas fa-route"></i> รายละเอียดการเดินทาง
+                        </div>
+                        <div class="form-group">
+                            <label>สถานที่ไปราชการ/เดินทาง</label>
+                            <div class="input-with-icon">
+                                <input type="text" id="trip-destination" required placeholder="ระบุสถานที่ปลายทาง">
+                            </div>
+                            <button type="button" id="map-btn" class="btn-map-select">
+                                <i class="fas fa-map-marked-alt"></i> เลือกจุดหมายจากแผนที่
+                            </button>
+                        </div>
+                        <div class="form-group">
+                            <label>มีคนนั่ง (คน) <span style="font-size: 0.8em; color: var(--danger-color);">(สูงสุด 12
+                                    ท่าน)</span></label>
+                            <input type="number" id="trip-passengers" required min="1" max="12"
+                                placeholder="ระบุจำนวนคนนั่ง">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="trip-purpose">เพื่อ</label>
+                                <input type="text" id="trip-purpose" required placeholder="เข้าร่วมประชุมวิชาการ...">
+                            </div>
+                        </div>
+
+                        <!-- Date/Time Range -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>ตั้งแต่วันที่</label>
+                                <input type="date" id="date-start" required>
+                            </div>
+                            <div class="form-group">
+                                <label>ถึงวันที่</label>
+                                <input type="date" id="date-end" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>เวลา</label>
+                                <input type="time" id="time-start" required>
+                            </div>
+                            <div class="form-group">
+                                <label>ถึงเวลา</label>
+                                <input type="time" id="time-end" required>
+                            </div>
+                        </div>
+
+                        <!-- Van Selection -->
+                        <div class="form-group">
+                            <label>เลือกหมายเลขทะเบียนรถ</label>
+                            <div id="van-selection-list" class="radio-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Driver Selection -->
+                        <div class="form-group">
+                            <label>เลือกพนักงานขับรถ</label>
+                            <div id="driver-selection-list" class="radio-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="submit-booking-btn" class="btn-primary">ส่งคำขอจองรถ</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- VIEW: MANAGEMENT (Existing) -->
+            <section id="view-management" class="view-section">
+                <header class="section-header">
+                    <h2>จัดการข้อมูล</h2>
+                    <button id="add-resource-btn" class="btn-secondary">เพิ่มข้อมูล</button>
+                </header>
+
+                <div class="management-container">
+                    <div class="resource-lists">
+                        <div class="list-column">
+                            <h3>รถตู้ในระบบ</h3>
+                            <ul id="manage-van-list" class="item-list"></ul>
+                        </div>
+                        <div class="list-column">
+                            <h3>พนักงานขับรถ</h3>
+                            <ul id="manage-driver-list" class="item-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: ADMIN DASHBOARD -->
+            <section id="view-admin-dashboard" class="view-section">
+                <header class="section-header">
+                    <h2>ผู้ดูแลระบบ (Admin)</h2>
+                    <p>จัดการคำขอจองรถ</p>
+                </header>
+
+                <div class="management-container">
+                    <div class="admin-request-list">
+                        <h3>คำขอจองที่รอการอนุมัติ</h3>
+                        <div id="admin-pending-list" class="pending-grid">
+                            <!-- Populated by JS -->
+                            <p style="text-align: center; color: #888; padding: 20px;">ไม่มีคำขอจองในขณะนี้</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-request-list" style="margin-top: 30px;">
+                        <h3>ประวัติการอนุมัติล่าสุด</h3>
+                        <div id="admin-history-list" class="history-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modals (Map, Add Resource) -->
+    <div id="map-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>เลือกสถานที่</h2>
+            <div id="map-placeholder">
+                <p>คลิกเพื่อเลือกตำแหน่ง (จำลองการทำงาน)</p>
+                <div class="mock-locations">
+                    <button class="loc-btn" data-loc="เซ็นทรัลบางนา">เซ็นทรัลบางนา</button>
+                    <button class="loc-btn" data-loc="ไบเทคบางนา">ไบเทคบางนา</button>
+                    <button class="loc-btn" data-loc="สนามบินสุวรรณภูมิ">สนามบินสุวรรณภูมิ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>เพิ่มข้อมูล</h2>
+            <form id="add-resource-form">
+                <label>ประเภท:</label>
+                <select id="resource-type">
+                    <option value="van">รถตู้</option>
+                    <option value="driver">คนขับ</option>
+                </select>
+                <label>ชื่อ / ทะเบียน:</label>
+                <input type="text" id="resource-name" required>
+                <button type="submit" class="btn-primary">บันทึก</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Print Layout (Existing) -->
+    <div id="print-area" class="print-only"></div>
+
+    <script src="scripts/app.js"></script>
+</body>
+
+</html>
